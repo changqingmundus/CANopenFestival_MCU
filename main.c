@@ -46,22 +46,54 @@ int main(void)
 
     while (1)
     {
+        /* Timer dispatch: highest priority */
+        if (timer_dispatch_pending)
+        {
+            timer_dispatch_pending = 0;
+            TimeDispatch();
+        }
+
+        /* Sensor configuration */
         if (i < 2)
         {
             Sensor_PZ_Config();
             i++;
+
+            if (timer_dispatch_pending)
+            {
+                timer_dispatch_pending = 0;
+                TimeDispatch();
+            }
         }
 
+        /* CAN receive */
         canReceiveTask();
-
-        Encoder_Read_Data();
-        Encoder_Update_Speed();
-        Encoder_Update_To_CANopen();
 
         if (timer_dispatch_pending)
         {
             timer_dispatch_pending = 0;
             TimeDispatch();
         }
+
+        /* Encoder acquisition */
+        Encoder_Read_Data();
+
+        if (timer_dispatch_pending)
+        {
+            timer_dispatch_pending = 0;
+            TimeDispatch();
+        }
+
+        /* Encoder speed calculation */
+        Encoder_Update_Speed();
+
+        if (timer_dispatch_pending)
+        {
+            timer_dispatch_pending = 0;
+            TimeDispatch();
+        }
+
+        /* Update CANopen objects */
+        Encoder_Update_To_CANopen();
     }
 }

@@ -198,207 +198,156 @@
 
 /**
  * @ingroup  pinsdriver
- * @brief    Sets the RB10 GPIO Pin which has a custom name of NCS_NPRES to High
- * @pre      The RB10 must be set as Output Pin             
+ * @brief    Sets the RB4 GPIO Pin which has a custom name of CCLK to High
+ * @pre      The RB4 must be set as Output Pin             
  * @param    none
  * @return   none  
  */
-#define NCS_NPRES_SetHigh()          (_LATB10 = 1)
+#define CCLK_SetHigh()          (_LATB4 = 1)
 
 /**
  * @ingroup  pinsdriver
- * @brief    Sets the RB10 GPIO Pin which has a custom name of NCS_NPRES to Low
- * @pre      The RB10 must be set as Output Pin
+ * @brief    Sets the RB4 GPIO Pin which has a custom name of CCLK to Low
+ * @pre      The RB4 must be set as Output Pin
  * @param    none
  * @return   none  
  */
-#define NCS_NPRES_SetLow()           (_LATB10 = 0)
+#define CCLK_SetLow()           (_LATB4 = 0)
 
 /**
  * @ingroup  pinsdriver
- * @brief    Toggles the RB10 GPIO Pin which has a custom name of NCS_NPRES
- * @pre      The RB10 must be set as Output Pin
+ * @brief    Toggles the RB4 GPIO Pin which has a custom name of CCLK
+ * @pre      The RB4 must be set as Output Pin
  * @param    none
  * @return   none  
  */
-#define NCS_NPRES_Toggle()           (_LATB10 ^= 1)
+#define CCLK_Toggle()           (_LATB4 ^= 1)
 
 /**
  * @ingroup  pinsdriver
- * @brief    Reads the value of the RB10 GPIO Pin which has a custom name of NCS_NPRES
+ * @brief    Reads the value of the RB4 GPIO Pin which has a custom name of CCLK
  * @param    none
  * @return   none  
  */
-#define NCS_NPRES_GetValue()         _RB10
+#define CCLK_GetValue()         _RB4
 
 /**
  * @ingroup  pinsdriver
- * @brief    Configures the RB10 GPIO Pin which has a custom name of NCS_NPRES as Input
+ * @brief    Configures the RB4 GPIO Pin which has a custom name of CCLK as Input
  * @param    none
  * @return   none  
  */
-#define NCS_NPRES_SetDigitalInput()  (_TRISB10 = 1)
+#define CCLK_SetDigitalInput()  (_TRISB4 = 1)
 
 /**
  * @ingroup  pinsdriver
- * @brief    Configures the RB10 GPIO Pin which has a custom name of NCS_NPRES as Output
+ * @brief    Configures the RB4 GPIO Pin which has a custom name of CCLK as Output
  * @param    none
  * @return   none  
  */
-#define NCS_NPRES_SetDigitalOutput() (_TRISB10 = 0)
+#define CCLK_SetDigitalOutput() (_TRISB4 = 0)
 
 /**
  * @ingroup  pinsdriver
- * @brief    Sets the RB11 GPIO Pin which has a custom name of SCLK_MA to High
- * @pre      The RB11 must be set as Output Pin             
+ * @brief    Sets the RB5 GPIO Pin which has a custom name of CDA to High
+ * @pre      The RB5 must be set as Output Pin             
  * @param    none
  * @return   none  
  */
-#define SCLK_MA_SetHigh()          (_LATB11 = 1)
+#define CDA_SetHigh()          (_LATB5 = 1)
 
 /**
  * @ingroup  pinsdriver
- * @brief    Sets the RB11 GPIO Pin which has a custom name of SCLK_MA to Low
- * @pre      The RB11 must be set as Output Pin
+ * @brief    Sets the RB5 GPIO Pin which has a custom name of CDA to Low
+ * @pre      The RB5 must be set as Output Pin
  * @param    none
  * @return   none  
  */
-#define SCLK_MA_SetLow()           (_LATB11 = 0)
+#define CDA_SetLow()           (_LATB5 = 0)
 
 /**
  * @ingroup  pinsdriver
- * @brief    Toggles the RB11 GPIO Pin which has a custom name of SCLK_MA
- * @pre      The RB11 must be set as Output Pin
+ * @brief    Toggles the RB5 GPIO Pin which has a custom name of CDA
+ * @pre      The RB5 must be set as Output Pin
  * @param    none
  * @return   none  
  */
-#define SCLK_MA_Toggle()           (_LATB11 ^= 1)
+#define CDA_Toggle()           (_LATB5 ^= 1)
 
 /**
  * @ingroup  pinsdriver
- * @brief    Reads the value of the RB11 GPIO Pin which has a custom name of SCLK_MA
+ * @brief    Reads the value of the RB5 GPIO Pin which has a custom name of CDA
  * @param    none
  * @return   none  
  */
-#define SCLK_MA_GetValue()         _RB11
+#define CDA_GetValue()         _RB5
 
 /**
  * @ingroup  pinsdriver
- * @brief    Configures the RB11 GPIO Pin which has a custom name of SCLK_MA as Input
+ * @brief    Configures the RB5 GPIO Pin which has a custom name of CDA as Input
  * @param    none
  * @return   none  
  */
-#define SCLK_MA_SetDigitalInput()  (_TRISB11 = 1)
+#define CDA_SetDigitalInput()  (_TRISB5 = 1)
 
 /**
  * @ingroup  pinsdriver
- * @brief    Configures the RB11 GPIO Pin which has a custom name of SCLK_MA as Output
+ * @brief    Configures the RB5 GPIO Pin which has a custom name of CDA as Output
  * @param    none
  * @return   none  
  */
-#define SCLK_MA_SetDigitalOutput() (_TRISB11 = 0)
+#define CDA_SetDigitalOutput() (_TRISB5 = 0)
 
 /**
  * @ingroup  pinsdriver
- * @brief    Sets the RB12 GPIO Pin which has a custom name of MOSI_SLI to High
- * @pre      The RB12 must be set as Output Pin             
+ * @brief    Sets the RB6 GPIO Pin which has a custom name of CCP to High
+ * @pre      The RB6 must be set as Output Pin             
  * @param    none
  * @return   none  
  */
-#define MOSI_SLI_SetHigh()          (_LATB12 = 1)
+#define CCP_SetHigh()          (_LATB6 = 1)
 
 /**
  * @ingroup  pinsdriver
- * @brief    Sets the RB12 GPIO Pin which has a custom name of MOSI_SLI to Low
- * @pre      The RB12 must be set as Output Pin
+ * @brief    Sets the RB6 GPIO Pin which has a custom name of CCP to Low
+ * @pre      The RB6 must be set as Output Pin
  * @param    none
  * @return   none  
  */
-#define MOSI_SLI_SetLow()           (_LATB12 = 0)
+#define CCP_SetLow()           (_LATB6 = 0)
 
 /**
  * @ingroup  pinsdriver
- * @brief    Toggles the RB12 GPIO Pin which has a custom name of MOSI_SLI
- * @pre      The RB12 must be set as Output Pin
+ * @brief    Toggles the RB6 GPIO Pin which has a custom name of CCP
+ * @pre      The RB6 must be set as Output Pin
  * @param    none
  * @return   none  
  */
-#define MOSI_SLI_Toggle()           (_LATB12 ^= 1)
+#define CCP_Toggle()           (_LATB6 ^= 1)
 
 /**
  * @ingroup  pinsdriver
- * @brief    Reads the value of the RB12 GPIO Pin which has a custom name of MOSI_SLI
+ * @brief    Reads the value of the RB6 GPIO Pin which has a custom name of CCP
  * @param    none
  * @return   none  
  */
-#define MOSI_SLI_GetValue()         _RB12
+#define CCP_GetValue()         _RB6
 
 /**
  * @ingroup  pinsdriver
- * @brief    Configures the RB12 GPIO Pin which has a custom name of MOSI_SLI as Input
+ * @brief    Configures the RB6 GPIO Pin which has a custom name of CCP as Input
  * @param    none
  * @return   none  
  */
-#define MOSI_SLI_SetDigitalInput()  (_TRISB12 = 1)
+#define CCP_SetDigitalInput()  (_TRISB6 = 1)
 
 /**
  * @ingroup  pinsdriver
- * @brief    Configures the RB12 GPIO Pin which has a custom name of MOSI_SLI as Output
+ * @brief    Configures the RB6 GPIO Pin which has a custom name of CCP as Output
  * @param    none
  * @return   none  
  */
-#define MOSI_SLI_SetDigitalOutput() (_TRISB12 = 0)
-
-/**
- * @ingroup  pinsdriver
- * @brief    Sets the RB13 GPIO Pin which has a custom name of MISO_SLO to High
- * @pre      The RB13 must be set as Output Pin             
- * @param    none
- * @return   none  
- */
-#define MISO_SLO_SetHigh()          (_LATB13 = 1)
-
-/**
- * @ingroup  pinsdriver
- * @brief    Sets the RB13 GPIO Pin which has a custom name of MISO_SLO to Low
- * @pre      The RB13 must be set as Output Pin
- * @param    none
- * @return   none  
- */
-#define MISO_SLO_SetLow()           (_LATB13 = 0)
-
-/**
- * @ingroup  pinsdriver
- * @brief    Toggles the RB13 GPIO Pin which has a custom name of MISO_SLO
- * @pre      The RB13 must be set as Output Pin
- * @param    none
- * @return   none  
- */
-#define MISO_SLO_Toggle()           (_LATB13 ^= 1)
-
-/**
- * @ingroup  pinsdriver
- * @brief    Reads the value of the RB13 GPIO Pin which has a custom name of MISO_SLO
- * @param    none
- * @return   none  
- */
-#define MISO_SLO_GetValue()         _RB13
-
-/**
- * @ingroup  pinsdriver
- * @brief    Configures the RB13 GPIO Pin which has a custom name of MISO_SLO as Input
- * @param    none
- * @return   none  
- */
-#define MISO_SLO_SetDigitalInput()  (_TRISB13 = 1)
-
-/**
- * @ingroup  pinsdriver
- * @brief    Configures the RB13 GPIO Pin which has a custom name of MISO_SLO as Output
- * @param    none
- * @return   none  
- */
-#define MISO_SLO_SetDigitalOutput() (_TRISB13 = 0)
+#define CCP_SetDigitalOutput() (_TRISB6 = 0)
 
 /**
  * @ingroup  pinsdriver

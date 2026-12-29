@@ -1,14 +1,19 @@
 #include "sccp2.h" // MCC生成
 #include "timer.h" // CanFestival
 
-static TIMEVAL timer_counter = 0;
 volatile uint8_t timer_dispatch_pending = 0;
+volatile uint32_t timer_overrun_ticks = 0;
 
 TIMEVAL getElapsedTime(void)
 {
-    TIMEVAL elapsed = timer_counter;
-    timer_counter = 0;
-    return elapsed;
+    uint32_t ticks;
+
+    ticks = SCCP2_Timer_CounterGet();
+
+    return (TIMEVAL)(ticks / 400U);
+    //TIMEVAL elapsed = timer_counter;
+    //timer_counter = 0;
+    //return elapsed;
 }
 
 void setTimer(TIMEVAL value)
@@ -32,5 +37,6 @@ void setTimer(TIMEVAL value)
 void SCCP2_TimeoutCallback(void)
 {
     timer_dispatch_pending = 1;
-    timer_counter++;
+    timer_overrun_ticks = 0;
+    //timer_counter++;
 }
