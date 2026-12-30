@@ -27,8 +27,12 @@
 #include "Encoder_Slave.h"
 #include "factoryconfig.h"
 #include "can_drv.h"
+#include "tca9555.h"
 
 extern volatile uint8_t timer_dispatch_pending;
+unsigned char nodeID;
+
+TCA9555_Input_t in;
 
 int main(void)
 {
@@ -38,7 +42,26 @@ int main(void)
     SET_SetInterruptHandler(ClearData_CN_Callback);
     Timer1_TimeoutCallbackRegister(ClearData_Timer_Callback);
 
-    unsigned char nodeID = 0x01;
+    
+
+    /* 你的GPIO/I2C引脚初始化 */
+    // board_gpio_init();
+
+    TCA9555_InitInputs();
+
+    if (TCA9555_ReadOnce(&in) == 0)
+    {
+        uint8_t sw = in.switch_raw;   /* P00~P02 */
+        nodeID = in.bcd_value; /* 0~99 */
+
+        (void)sw;
+    }
+    else
+    {
+        nodeID = 0x01;
+    }
+
+    // unsigned char nodeID = 0x01;
     setNodeId(&Encoder_Slave_Data, nodeID);
     setState(&Encoder_Slave_Data, Initialisation);
 
